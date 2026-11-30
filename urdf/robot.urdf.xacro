@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="$(arg robot_name)">
+  <xacro:arg name="robot_name" default="virtual_robot"/>
+  <xacro:arg name="color_rgba" default="0.1 0.5 0.9 1"/>
+  <xacro:arg name="chassis_shape" default="circular"/>
+  <xacro:arg name="chassis_diameter_m" default="0.18"/>
+  <xacro:arg name="chassis_length_m" default="0.18"/>
+  <xacro:arg name="chassis_width_m" default="0.18"/>
+  <xacro:arg name="chassis_height_m" default="0.04"/>
+  <xacro:arg name="lidar_x" default="0"/>
+  <xacro:arg name="lidar_y" default="0"/>
+  <xacro:arg name="lidar_z" default="0.11"/>
+  <xacro:arg name="wheel_radius_m" default="0.0325"/>
+  <xacro:arg name="wheel_separation_m" default="0.15"/>
+  <xacro:include filename="materials.xacro"/>
+  <xacro:include filename="chassis.xacro"/>
+  <xacro:include filename="wheels.xacro"/>
+  <xacro:include filename="lidar.xacro"/>
+  <xacro:lab_chassis shape="$(arg chassis_shape)" diameter="${float('$(arg chassis_diameter_m)')}"
+      length="${float('$(arg chassis_length_m)')}" width="${float('$(arg chassis_width_m)')}"
+      height="${float('$(arg chassis_height_m)')}" rgba="$(arg color_rgba)"/>
+  <xacro:lab_wheel side="left" y="${float('$(arg wheel_separation_m)')/2}"
+      radius="${float('$(arg wheel_radius_m)')}"/>
+  <xacro:lab_wheel side="right" y="${-float('$(arg wheel_separation_m)')/2}"
+      radius="${float('$(arg wheel_radius_m)')}"/>
+  <xacro:lab_caster/>
+  <xacro:lab_lidar x="${float('$(arg lidar_x)')}" y="${float('$(arg lidar_y)')}"
+      z="${float('$(arg lidar_z)')}"/>
+</robot>

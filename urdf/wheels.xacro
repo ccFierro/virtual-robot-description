@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="lab_wheel" params="side y radius">
+    <joint name="${side}_wheel_joint" type="continuous">
+      <parent link="base_link"/><child link="${side}_wheel_link"/>
+      <origin xyz="0 ${y} ${-radius}" rpy="0 0 0"/><axis xyz="0 1 0"/>
+    </joint>
+    <link name="${side}_wheel_link">
+      <visual><origin rpy="1.57079632679 0 0"/>
+        <geometry><cylinder radius="${radius}" length="0.018"/></geometry>
+        <material name="wheel_gray"><color rgba="0.12 0.12 0.12 1"/></material>
+      </visual>
+    </link>
+  </xacro:macro>
+  <xacro:macro name="lab_caster">
+    <joint name="caster_fixed" type="fixed">
+      <parent link="base_link"/><child link="caster_link"/><origin xyz="-0.065 0 -0.045"/>
+    </joint>
+    <link name="caster_link"><visual><geometry><sphere radius="0.02"/></geometry></visual></link>
+  </xacro:macro>
+</robot>

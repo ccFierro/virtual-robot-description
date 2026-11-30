@@ -1,0 +1,11 @@
+name: rojo_circular
+color_rgba: [0.9, 0.15, 0.1, 1.0]
+chassis_shape: circular
+chassis_diameter_m: 0.22
+chassis_length_m: 0.18
+chassis_width_m: 0.18
+chassis_height_m: 0.05
+lidar_xyz_m: [0.02, 0.0, 0.13]
+wheel_radius_m: 0.0325
+wheel_separation_m: 0.15
+encoder_ticks_per_rev: 4096

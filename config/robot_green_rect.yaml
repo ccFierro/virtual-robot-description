@@ -1,0 +1,11 @@
+name: verde_rectangular
+color_rgba: [0.1, 0.8, 0.2, 1.0]
+chassis_shape: rectangular
+chassis_diameter_m: 0.18
+chassis_length_m: 0.24
+chassis_width_m: 0.17
+chassis_height_m: 0.05
+lidar_xyz_m: [-0.02, 0.0, 0.13]
+wheel_radius_m: 0.0325
+wheel_separation_m: 0.15
+encoder_ticks_per_rev: 4096
